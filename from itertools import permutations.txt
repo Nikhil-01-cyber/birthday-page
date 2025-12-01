@@ -1,0 +1,18 @@
+from itertools import permutations
+from sys import maxsize
+
+V = 4
+def travellingSalesman(graph, s):
+    vertex = [i for i in range(V) if i != s]
+    min_path = maxsize
+    for perm in permutations(vertex):
+        cost, k = 0, s
+        for j in perm:
+            cost += graph[k][j]
+            k = j
+        cost += graph[k][s]
+        min_path = min(min_path, cost)
+    print("Minimum Path Cost:", min_path)
+
+graph = [[0,10,15,20],[10,0,35,25],[15,35,0,30],[20,25,30,0]]
+travellingSalesman(graph,0)
